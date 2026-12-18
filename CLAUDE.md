@@ -23,8 +23,10 @@ venv/bin/python -I scripts/plot_chirp_mass.py   data/gwosc_allevents.json   # se
 venv/bin/python -I scripts/delta_peak_test.py   data/gwosc_allevents.json   # ~45 s
 venv/bin/python -I scripts/population_plot.py   data/gwosc_allevents.json   # ~90 s
 ```
-The env is `venv/` (uv-managed; numpy and matplotlib). It is NOT `.venv`, because the sandbox
-blocks reading `.venv`. Install with `UV_CACHE_DIR=$TMPDIR/uv-cache uv pip install --python venv/bin/python ...`.
+Dependencies are in `pyproject.toml` / `uv.lock` (uv project, `package = false`). Collaborators use
+`uv run` with the default `.venv/`. Claude's env is `venv/` instead, because the sandbox blocks reading `.venv`.
+So set `UV_PROJECT_ENVIRONMENT=venv UV_CACHE_DIR=$TMPDIR/uv-cache` for any uv command. To add a dependency, run
+`uv add <pkg>` (needs `allowed_domains` pypi.org and files.pythonhosted.org), then commit `uv.lock`.
 
 ## Event selection
 - Union of GWTC-1-confident, GWTC-2.1-confident, GWTC-3-confident, GWTC-4.1, GWTC-5.0 and GWTC-6.0.

@@ -80,16 +80,16 @@ writeup/chirp_mass_peak.typ    short note (Typst source); chirp_mass_peak.pdf is
 
 ## Running
 
-Requires Python 3 with numpy and matplotlib (`requirements.txt`).
+Dependencies (numpy and matplotlib) are managed with
+[uv](https://docs.astral.sh/uv/): see `pyproject.toml` and the pinned
+`uv.lock`. `uv run` creates the environment on first use.
 
 ```sh
-python -m venv venv
-venv/bin/pip install -r requirements.txt
+uv sync                     # optional: create .venv/ from uv.lock up front
 
-export MPLCONFIGDIR=$TMPDIR/mpl   # optional; avoids matplotlib cache warnings
-venv/bin/python scripts/plot_chirp_mass.py  data/gwosc_allevents.json   # seconds
-venv/bin/python scripts/delta_peak_test.py  data/gwosc_allevents.json   # ~45 s
-venv/bin/python scripts/population_plot.py  data/gwosc_allevents.json   # ~90 s
+uv run scripts/plot_chirp_mass.py  data/gwosc_allevents.json   # seconds
+uv run scripts/delta_peak_test.py  data/gwosc_allevents.json   # ~45 s
+uv run scripts/population_plot.py  data/gwosc_allevents.json   # ~90 s
 ```
 
 All figures are written to `figures/`. To rebuild the note:

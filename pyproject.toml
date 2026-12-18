@@ -1,0 +1,16 @@
+[project]
+name = "gwtc-chirp-mass-peak"
+version = "0.1.0"
+description = "Is the ~8 Msun peak in the GWTC-1–6 source-frame chirp-mass distribution a delta function?"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Will M. Farr" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+]
+
+[tool.uv]
+package = false
